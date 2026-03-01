@@ -1,0 +1,66 @@
+<div class="detail-container" *ngIf="suggDetail">
+  <button class="back-button" (click)="goBack()">← Retour à la liste</button>
+
+  <div class="suggestion-detail-card">
+    <h1 class="detail-title">{{ suggDetail.title }}</h1>
+
+    <div class="detail-meta">
+      <span class="detail-category">{{ suggDetail.category }}</span>
+      <span class="detail-date">{{ suggDetail.date | date:'dd MMMM yyyy' }}</span>
+    </div>
+    <div class="suggestion-status" [ngSwitch]="suggDetail.status">
+      <span class="status-badge" *ngSwitchCase="'en attente'" class="status-en_attente">En attente</span>
+      <span class="status-badge" *ngSwitchCase="'acceptee'" class="status-acceptee">Acceptée</span>
+      <span class="status-badge" *ngSwitchCase="'refusee'" class="status-refusee">Refusée</span>
+      <span class="status-badge" *ngSwitchDefault>Unknown</span>
+    </div>
+
+
+    <div class="detail-description">
+      <h2>Description</h2>
+      <p>{{ suggDetail.description }}</p>
+    </div>
+
+    <div class="detail-info">
+      <div class="info-item">
+        <span class="info-label">Likes:</span>
+        <span class="info-value">{{ suggDetail.nbLikes }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">ID:</span>
+        <span class="info-value">#{{ suggDetail.id }}</span>
+      </div>
+    </div>
+
+    <div class="detail-actions" *ngIf="suggDetail.status !== 'refusee'">
+      <button
+        class="action-button like-button"
+        [disabled]="isButtonDisabled()"
+        (click)="incrementLike()">
+        <span>👍</span> Like{{ suggDetail.nbLikes > 0 ? ' ' + suggDetail.nbLikes : '' }}
+      </button>
+
+      <button
+        class="action-button favorite-button"
+        [ngClass]="{'favorited': suggDetail.isFavorite}"
+        [disabled]="isButtonDisabled()"
+        (click)="toggleFavorite()">
+        <span>{{ suggDetail.isFavorite ? '❤️' : '🤍' }}</span>
+        {{ suggDetail.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+      </button>
+
+
+      <button
+        class="action-button update-button"
+        (click)="goToUpdate()">
+        Update suggestion
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="error-container" *ngIf="!suggDetail">
+  <p>Suggestion non trouvée.</p>
+  <button class="back-button" (click)="goBack()">← Retour à la liste</button>
+</div>

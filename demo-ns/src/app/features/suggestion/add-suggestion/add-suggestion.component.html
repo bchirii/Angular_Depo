@@ -1,0 +1,79 @@
+<div class="add-suggestion-container">
+  <button class="back-button" (click)="goBack()">← Retour à la liste</button>
+  <h1>Ajouter une suggestion</h1>
+
+  <form [formGroup]="suggForm" class="suggestion-form">
+    <div class="form-group">
+      <label for="title" class="form-label">Titre <span class="required">*</span></label>
+      <input
+        type="text"
+        id="title"
+        class="form-input"
+        formControlName="title"
+        placeholder="Entrez le titre de la suggestion">
+      <div *ngIf="title?.invalid && !title?.untouched" class="error-messages">
+        <span *ngIf="suggForm.controls['title'].errors?.['required']">Ce champ est requis</span>
+        <span *ngIf="suggForm.get('title')?.errors?.['minlength']">Ce champ doit contenir au moins 5 caractères</span>
+        <span *ngIf="title?.errors?.['pattern']">Ce champ doit respecter le pattern (commence par une majuscule)</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">Description <span class="required">*</span></label>
+      <textarea
+        id="description"
+        class="form-textarea"
+        formControlName="description"
+        rows="6"
+        placeholder="Décrivez votre suggestion en détail..."></textarea>
+      <div *ngIf="suggForm.controls['description']?.invalid && suggForm.controls['description']?.touched"
+           class="error-messages">
+        <span *ngIf="suggForm.controls['description'].errors?.['required']">Ce champ est requis</span>
+        <span
+          *ngIf="suggForm.get('description')?.errors?.['minlength']">Ce champ doit contenir au moins 30 caractères</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="category" class="form-label">Catégorie <span class="required">*</span></label>
+      <select
+        id="category"
+        class="form-select"
+        formControlName="category">
+        <option value="">Sélectionnez une catégorie</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <div *ngIf="suggForm.controls['category']?.invalid && !suggForm.controls['category']?.untouched"
+           class="error-messages">
+        <span *ngIf="suggForm.controls['category'].errors?.['required']">Ce champ est requis</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="date" class="form-label">Date <span class="required">*</span></label>
+      <input
+        type="text"
+        id="date"
+        class="form-input"
+        formControlName="date"
+        readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="status" class="form-label">Statut</label>
+      <input
+        type="text"
+        id="status"
+        class="form-input"
+        formControlName="status"
+        readonly>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" (click)="onSubmit()" [disabled]="suggForm.invalid">Ajouter la
+        suggestion
+      </button>
+      <button type="button" class="btn btn-secondary">Annuler</button>
+    </div>
+  </form>
+</div>

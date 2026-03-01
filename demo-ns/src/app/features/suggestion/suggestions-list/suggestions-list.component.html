@@ -1,0 +1,59 @@
+<div class="suggestions-container">
+  <h1>Suggestions List</h1>
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="filterSuggestions()"
+      placeholder="Search for a suggestion"
+      class="search-input">
+    <button class="add-suggestion-button" (click)="goToAddSuggestion()">
+      + Add suggestion
+    </button>
+  </div>
+
+  <div class="suggestions-list" *ngIf="filteredSuggestions.length > 0">
+    <div class="suggestion-card" *ngFor="let suggestion of filteredSuggestions">
+
+      <h3 class="suggestion-title">{{ suggestion.title }}</h3>
+
+      <div class="suggestion-meta">
+        <span class="suggestion-category">{{ suggestion.category }}</span>
+        <span class="suggestion-date">{{ suggestion.date | date:'dd MMM yyyy' }}</span>
+      </div>
+
+      <p class="suggestion-description">{{ suggestion.description }}</p>
+
+      <div class="suggestion-status" [ngSwitch]="suggestion.status">
+        <span class="status-badge" *ngSwitchCase="'en attente'" class="status-en_attente">En attente</span>
+        <span class="status-badge" *ngSwitchCase="'Acceptee'" class="status-acceptee">Acceptée</span>
+        <span class="status-badge" *ngSwitchCase="'Refusee'" class="status-refusee">Refusée</span>
+        <span class="status-badge" *ngSwitchDefault>Unknown</span>
+      </div>
+
+
+      <div class="action-buttons" *ngIf="suggestion.status !== 'refusee'">
+        <button
+          class="like-button"
+          [disabled]="isButtonDisabled(suggestion)"
+          (click)="incrementLike(suggestion)">
+          <span>👍</span> Like{{ suggestion.nbLikes > 0 ? ' ' + suggestion.nbLikes : '' }}
+        </button>
+
+        <button
+          class="favorite-button"
+          [ngClass]="{'favorited': suggestion.isFavorite}"
+          [disabled]="isButtonDisabled(suggestion)"
+          (click)="toggleFavorite(suggestion)">
+          <span>{{ suggestion.isFavorite ? '❤️' : '🤍' }}</span>
+          {{ suggestion.isFavorite ? 'Favoris' : 'Add to favorites' }}
+        </button>
+        <button class="back-button" (click)="viewDetail(suggestion)">View Details</button>
+        <button class="delete-button" (click)="delete(suggestion.id)">Delete</button>
+      </div>
+    </div>
+  </div>
+  <div class="no-results" *ngIf="filteredSuggestions.length === 0">
+    <p>Aucune suggestion trouvée.</p>
+  </div>
+</div>
